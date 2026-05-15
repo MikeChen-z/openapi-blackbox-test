@@ -1,0 +1,72 @@
+openapi: 3.0.0
+info:
+  title: 用户数据库接口
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080/api
+paths:
+  /user/get:
+    get:
+      summary: 查询用户
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 查询成功
+
+  /user/add:
+    post:
+      summary: 添加新用户
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name:
+                  type: string
+                age:
+                  type: integer
+      responses:
+        '200':
+          description: 插入成功
+
+  /user/update:
+    put:
+      summary: 更新数据
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id]
+              properties:
+                id:
+                  type: integer
+                name:
+                  type: string
+                age:
+                  type: integer
+      responses:
+        '200':
+          description: 更新成功
+
+  /user/delete:
+    delete:
+      summary: 根据传输的id删除库中的元素
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 删除成功
