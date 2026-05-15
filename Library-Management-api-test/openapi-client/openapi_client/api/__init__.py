@@ -1,0 +1,11 @@
+# flake8: noqa
+
+# import apis into api package
+from openapi_client.api.book_controller_api import BookControllerApi
+from openapi_client.api.book_with_user_controller_api import BookWithUserControllerApi
+from openapi_client.api.dashboard_controller_api import DashboardControllerApi
+from openapi_client.api.forget_controller_api import ForgetControllerApi
+from openapi_client.api.lend_record_controller_api import LendRecordControllerApi
+from openapi_client.api.lend_record_controller1_api import LendRecordController1Api
+from openapi_client.api.user_controller_api import UserControllerApi
+
